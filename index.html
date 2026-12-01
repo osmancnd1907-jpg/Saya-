@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050a1c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Altın Sayaç">
+<title>Altın Sayaç – KPSS ve YKS geri sayım</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a1c;--bg2:#0c1a3f;--card:rgba(22,40,90,.5);--line:rgba(232,200,114,.3);--gold:#e8c872;--gold2:#b98f2e;--tx:#f5eedb;--mu:#a3afce;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(800px 480px at 50% -8%,rgba(232,200,114,.16),transparent 62%),linear-gradient(180deg,var(--bg2),var(--bg) 65%);color:var(--tx);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+.gold{background:linear-gradient(135deg,#fff3c8,#e8c872 45%,#b98f2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:700;margin:0}
+.bell{border:1px solid var(--line);background:var(--card);color:var(--gold);border-radius:999px;padding:9px 14px;font:600 13px "Manrope",sans-serif;cursor:pointer}
+.bell:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tag{color:var(--mu);font-size:14px;margin:2px 0 18px}
+.hero{position:relative;border:1px solid var(--line);border-radius:28px;padding:26px 18px 22px;text-align:center;background:linear-gradient(165deg,rgba(30,54,118,.7),rgba(8,16,44,.85));box-shadow:0 0 0 6px rgba(232,200,114,.05),0 24px 60px rgba(0,0,0,.45)}
+.hero h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;line-height:1.2;margin:0 0 4px}
+.hero .dt{color:var(--mu);font-size:13px}
+.state{display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#1b1400;background:linear-gradient(135deg,#fff3c8,#e8c872,#b98f2e)}
+.state.wait{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.ringbox{position:relative;width:236px;height:236px;margin:14px auto 6px}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:78px;font-weight:700;line-height:1}
+.unit{color:var(--mu);font-size:14px}
+.hms{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;margin-top:4px;letter-spacing:.04em}
+.lbl{color:var(--mu);font-size:14px;margin:4px 0 0}
+.sec{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;margin:26px 0 10px}
+.card{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.card .ic{font-size:24px}
+.card .m{flex:1;min-width:0}
+.card .t{font-weight:700;font-size:15px}
+.card .d{color:var(--mu);font-size:12.5px}
+.card .r{text-align:right}
+.card .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:700;line-height:1}
+.card .h{color:var(--mu);font-size:12px;font-variant-numeric:tabular-nums}
+.card.done{opacity:.5}
+.x{background:none;border:0;color:var(--mu);font-size:20px;cursor:pointer;padding:4px}
+.add{border:1px dashed var(--line);border-radius:18px;padding:14px 16px}
+.add summary{cursor:pointer;color:var(--gold);font-weight:700}
+.add input{width:100%;margin-top:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(5,10,28,.7);color:var(--tx);font:inherit}
+.add button.go{margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;font:700 15px "Manrope",sans-serif;color:#1b1400;background:linear-gradient(135deg,#fff3c8,#e8c872,#b98f2e);cursor:pointer}
+.note{color:var(--mu);font-size:12.5px;margin-top:20px}
+#toasts{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;display:flex;flex-direction:column;gap:8px;max-width:536px;margin:0 auto}
+.toast{border:1px solid var(--gold);background:#0c1a3f;color:var(--tx);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast b{color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.ringbox circle.p{transition:stroke-dashoffset 1s linear}}
+</style>
+</head>
+<body>
+<div id="toasts" aria-live="polite"></div>
+<div class="wrap">
+  <div class="top">
+    <h1 class="brand gold">Altın Sayaç</h1>
+    <button class="bell" id="bell" type="button">🔔 Bildirimleri aç</button>
+  </div>
+  <p class="tag">KPSS tercih ve YKS tarihlerini senin yerine sayar.</p>
+  <section class="hero" id="hero"></section>
+  <h2 class="sec gold">Sıradaki tarihler</h2>
+  <div id="list"></div>
+  <details class="add">
+    <summary>Kendi sayacını ekle</summary>
+    <input id="cn" type="text" placeholder="Sayaç adı" maxlength="40">
+    <input id="cd" type="datetime-local">
+    <button class="go" id="ca" type="button">Sayacı ekle</button>
+  </details>
+  <p class="note">Tarihler ÖSYM takvimine göre girildi; saatler duyuruyla değişebilir, ÖSYM’den teyit et. Bildirimler sayfa açıkken gelir. Sayfa kapalıyken telefon takvimindeki hatırlatmalar devreye girer.</p>
+</div>
+<script>
+(function(){
+var D=864e5,H=36e5,TZ="Europe/Istanbul";
+var base=[
+{id:"kpss",t:"KPSS-2026/2 Ortaöğretim tercihi",ic:"🏛️",g:"Şimdi tercih zamanı.",v:"Tercihini onayla!",s:"2026-12-17T00:00:00+03:00",e:"2026-12-24T23:59:59+03:00"},
+{id:"yksb",t:"YKS başvuru dönemi",ic:"📝",g:"Şimdi başvuru zamanı.",v:"Başvurunu tamamla!",s:"2027-02-04T00:00:00+03:00",e:"2027-03-02T23:59:59+03:00"},
+{id:"msub",t:"MSÜ başvuru dönemi",ic:"🎖️",g:"Şimdi başvuru zamanı.",v:"Başvurunu tamamla!",s:"2027-01-13T00:00:00+03:00",e:"2027-02-10T23:59:59+03:00"},
+{id:"msu",t:"MSÜ sınavı",ic:"🎖️",s:"2027-03-20T00:00:00+03:00"},
+{id:"tyt",t:"TYT oturumu",ic:"🎓",s:"2027-06-19T00:00:00+03:00"},
+{id:"ayt",t:"AYT ve YDT oturumu",ic:"📚",s:"2027-06-20T00:00:00+03:00"}
+].map(function(o){o.s=Date.parse(o.s);if(o.e)o.e=Date.parse(o.e);return o});
+var custom=[],sent={};
+try{custom=JSON.parse(localStorage.getItem("as_c")||"[]")}catch(e){}
+try{sent=JSON.parse(localStorage.getItem("as_s")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("as_c",JSON.stringify(custom));localStorage.setItem("as_s",JSON.stringify(sent))}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function all(){return base.concat(custom.map(function(c){return{id:c.id,t:c.t,ic:"⭐",s:c.s,custom:1}}))}
+function p2(n){return n<10?"0"+n:""+n}
+function parts(ms){ms=Math.max(0,ms);var d=Math.floor(ms/D),h=Math.floor(ms%D/H),m=Math.floor(ms%H/6e4),s=Math.floor(ms%6e4/1e3);return{d:d,hms:p2(h)+":"+p2(m)+":"+p2(s)}}
+function dstr(ts){return new Date(ts).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",timeZone:TZ})}
+function st(o,now){
+  if(now<o.s)return{k:"wait",ms:o.s-now,lbl:o.e?"Başlamasına kalan süre":"Sınava kalan süre",tag:o.e?"Henüz başlamadı":"Yaklaşıyor",f:1-Math.min(o.s-now,30*D)/(30*D)};
+  if(o.e&&now<=o.e)return{k:"live",ms:o.e-now,lbl:"Bitmesine kalan süre",tag:"● Şu an açık",f:(now-o.s)/(o.e-o.s)};
+  return{k:"done",ms:0,lbl:"Tamamlandı",tag:"Sona erdi",f:1};
+}
+function range(o){return o.e?dstr(o.s)+" – "+dstr(o.e):dstr(o.s)}
+function render(){
+  var now=Date.now(),items=all().sort(function(a,b){return a.s-b.s});
+  var act=items.filter(function(o){return st(o,now).k!=="done"});
+  var hero=act[0]||items[items.length-1];
+  var hs=st(hero,now),pp=parts(hs.ms),R=104,C=2*Math.PI*R;
+  document.getElementById("hero").innerHTML=
+   '<span class="state'+(hs.k==="live"?"":" wait")+'">'+hs.tag+'</span>'+
+   '<h2 class="gold">'+esc(hero.t)+'</h2><div class="dt">'+range(hero)+'</div>'+
+   '<div class="ringbox"><svg viewBox="0 0 240 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".5" stop-color="#e8c872"/><stop offset="1" stop-color="#b98f2e"/></linearGradient></defs>'+
+   '<circle cx="120" cy="120" r="'+R+'" fill="none" stroke="rgba(232,200,114,.15)" stroke-width="8"/>'+
+   '<circle class="p" cx="120" cy="120" r="'+R+'" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-hs.f)).toFixed(1)+'"/></svg>'+
+   '<div class="c"><div class="big gold">'+pp.d+'</div><div class="unit">gün</div><div class="hms">'+pp.hms+'</div></div></div>'+
+   '<p class="lbl">'+hs.lbl+'</p>';
+  var rest=items.filter(function(o){return o!==hero});
+  document.getElementById("list").innerHTML=rest.length?rest.map(function(o){
+    var s=st(o,now),q=parts(s.ms);
+    return '<div class="card'+(s.k==="done"?" done":"")+'"><div class="ic">'+o.ic+'</div><div class="m"><div class="t">'+esc(o.t)+'</div><div class="d">'+range(o)+'</div></div>'+
+    '<div class="r">'+(s.k==="done"?'<div class="h">Sona erdi</div>':'<div class="n gold">'+q.d+'<span class="h"> gün</span></div><div class="h">'+q.hms+'</div>')+'</div>'+
+    (o.custom?'<button class="x" data-del="'+o.id+'" aria-label="Sayacı sil">×</button>':'')+'</div>';
+  }).join(""):'<p class="note">Başka sayaç yok. Aşağıdan kendi sayacını ekleyebilirsin.</p>';
+}
+function toast(title,body){
+  var d=document.createElement("div");d.className="toast";d.innerHTML="<b>"+esc(title)+"</b><br>"+esc(body);
+  document.getElementById("toasts").appendChild(d);setTimeout(function(){d.remove()},8000);
+}
+function notify(title,body){
+  toast(title,body);
+  try{if("Notification" in window&&Notification.permission==="granted"){if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:"icon-192.png"})}).catch(function(){new Notification(title,{body:body})})}else{new Notification(title,{body:body})}}}catch(e){}
+}
+function check(){
+  var now=Date.now(),ch=false;
+  all().forEach(function(o){
+    var m=[];
+    [[7*D,"7 gün"],[3*D,"3 gün"],[D,"1 gün"],[H,"1 saat"]].forEach(function(x){m.push([o.s-x[0],(o.e?"Başlamasına ":"Sınava ")+x[1]+" kaldı.",x[1]])});
+    m.push([o.s,o.e?"Başladı! "+o.g:"Bugün sınav günü, başarılar!","0"]);
+    if(o.e){m.push([o.e-D,"Bitmesine 1 gün kaldı. "+o.v,"e1"]);m.push([o.e-3*H,"Bitmesine 3 saat kaldı. "+o.v,"e3"])}
+    m.forEach(function(x){var k=o.id+"|"+x[2];if(now>=x[0]&&now-x[0]<6*H&&!sent[k]){sent[k]=1;ch=true;notify(o.t,x[1])}});
+  });
+  if(ch)save();
+}
+function tick(){render();check()}
+document.getElementById("bell").addEventListener("click",function(){
+  try{
+    Notification.requestPermission().then(function(p){
+      toast(p==="granted"?"Bildirimler açık":"Bildirim izni verilmedi",p==="granted"?"Sayfa açıkken hatırlatma alacaksın.":"Uyarılar sayfanın üstünde görünmeye devam eder.");
+    });
+  }catch(e){toast("Bildirim desteklenmiyor","Uyarılar sayfanın üstünde görünür. Telefon takvimi hatırlatmaları ayrıca çalışır.")}
+});
+document.getElementById("ca").addEventListener("click",function(){
+  var n=document.getElementById("cn").value.trim(),v=document.getElementById("cd").value,t=Date.parse(v);
+  if(!n||!v||isNaN(t)){toast("Eksik bilgi","Sayaç adı ve tarih gir.");return}
+  custom.push({id:"c"+Date.now(),t:n,s:t});save();
+  document.getElementById("cn").value="";document.getElementById("cd").value="";
+  toast("Sayaç eklendi",n);tick();
+});
+document.getElementById("list").addEventListener("click",function(e){
+  var id=e.target.getAttribute&&e.target.getAttribute("data-del");
+  if(id){custom=custom.filter(function(c){return c.id!==id});save();tick()}
+});
+try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}
+tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
