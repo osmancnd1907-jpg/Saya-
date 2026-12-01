@@ -18,13 +18,20 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(800px 480px at 50% -8%,rgba(232,200,114,.16),transparent 62%),linear-gradient(180deg,var(--bg2),var(--bg) 65%);color:var(--tx);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
 .gold{background:linear-gradient(135deg,#fff3c8,#e8c872 45%,#b98f2e);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:700;margin:0}
 .bell{border:1px solid var(--line);background:var(--card);color:var(--gold);border-radius:999px;padding:9px 14px;font:600 13px "Manrope",sans-serif;cursor:pointer}
 .bell:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.tag{color:var(--mu);font-size:14px;margin:2px 0 18px}
+.tag{color:var(--mu);font-size:14px;margin:2px 0 16px}
+
+.tabs{display:flex;gap:8px;margin-bottom:18px;padding:5px;border:1px solid var(--line);border-radius:18px;background:rgba(8,16,44,.75)}
+.tab{flex:1;border:0;background:transparent;color:var(--mu);padding:10px 8px;border-radius:13px;font:700 13px "Manrope",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.tab.active{color:#1b1400;background:linear-gradient(135deg,#fff3c8,#e8c872,#b98f2e)}
+.panel{display:none}
+.panel.active{display:block}
+
 .hero{position:relative;border:1px solid var(--line);border-radius:28px;padding:26px 18px 22px;text-align:center;background:linear-gradient(165deg,rgba(30,54,118,.7),rgba(8,16,44,.85));box-shadow:0 0 0 6px rgba(232,200,114,.05),0 24px 60px rgba(0,0,0,.45)}
 .hero h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;line-height:1.2;margin:0 0 4px}
 .hero .dt{color:var(--mu);font-size:13px}
@@ -47,15 +54,45 @@ body{margin:0;min-height:100vh;background:radial-gradient(800px 480px at 50% -8%
 .card .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:700;line-height:1}
 .card .h{color:var(--mu);font-size:12px;font-variant-numeric:tabular-nums}
 .card.done{opacity:.5}
-.x{background:none;border:0;color:var(--mu);font-size:20px;cursor:pointer;padding:4px}
+.x{background:none;border:0;color:var(--mu);font-size:20px;cursor:pointer;padding:4px 8px;border-radius:10px}
+.x:hover{color:var(--tx);background:rgba(232,200,114,.1)}
 .add{border:1px dashed var(--line);border-radius:18px;padding:14px 16px}
 .add summary{cursor:pointer;color:var(--gold);font-weight:700}
 .add input{width:100%;margin-top:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(5,10,28,.7);color:var(--tx);font:inherit}
-.add button.go{margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;font:700 15px "Manrope",sans-serif;color:#1b1400;background:linear-gradient(135deg,#fff3c8,#e8c872,#b98f2e);cursor:pointer}
-.note{color:var(--mu);font-size:12.5px;margin-top:20px}
-#toasts{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;display:flex;flex-direction:column;gap:8px;max-width:536px;margin:0 auto}
-.toast{border:1px solid var(--gold);background:#0c1a3f;color:var(--tx);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.toast b{color:var(--gold)}
+.add button.go,.btn-gold{margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;font:700 15px "Manrope",sans-serif;color:#1b1400;background:linear-gradient(135deg,#fff3c8,#e8c872,#b98f2e);cursor:pointer}
+.btn-sec{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(8,16,44,.75);color:var(--gold);font:700 13px "Manrope",sans-serif;cursor:pointer}
+.btn-sec:hover{background:rgba(232,200,114,.12)}
+.note{color:var(--mu);font-size:12.5px;margin-top:16px}
+
+.box{border:1px solid var(--line);border-radius:24px;padding:20px 18px;background:linear-gradient(165deg,rgba(30,54,118,.55),rgba(8,16,44,.85));margin-bottom:14px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.box-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin:0 0 6px}
+.clock-readout{font-family:"Cormorant Garamond",Georgia,serif;font-size:54px;font-weight:700;line-height:1.05;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0}
+.sub-readout{text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap}
+.row-btns > *{flex:1;min-width:110px;margin-top:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.preset{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(5,10,28,.65);color:var(--tx);font:600 12.5px "Manrope",sans-serif;cursor:pointer}
+.preset.active,.preset:hover{border-color:var(--gold);color:var(--gold)}
+.custom-dur{display:flex;gap:10px;margin-top:10px}
+.custom-dur input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(5,10,28,.7);color:var(--tx);font:inherit}
+
+.motive-card{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:rgba(22,40,90,.42);margin-bottom:14px}
+.motive-quote{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-style:italic;line-height:1.35;margin:0 0 6px}
+.motive-meta{font-size:12px;color:var(--mu);display:flex;justify-content:space-between;gap:8px}
+
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.badge{border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(8,16,44,.65);opacity:.48}
+.badge.unlocked{opacity:1;background:linear-gradient(150deg,rgba(232,200,114,.18),rgba(22,40,90,.65));box-shadow:0 0 20px rgba(232,200,114,.12)}
+.badge-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px}
+.badge-desc{font-size:12px;color:var(--mu);margin-top:4px}
+
+.session-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;margin-bottom:8px}
+.session-dur{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.session-time{font-size:12px;color:var(--mu)}
+
+#toasts{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:30;display:flex;flex-direction:column;gap:8px;max-width:536px;margin:0 auto;pointer-events:none}
+.toast{pointer-events:auto;border:1px solid var(--gold);background:linear-gradient(155deg,#122558,#09122e);color:var(--tx);border-radius:16px;padding:12px 14px;font-size:13.5px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.toast b{color:var(--gold);display:block;margin-bottom:2px}
 @media (prefers-reduced-motion:no-preference){.ringbox circle.p{transition:stroke-dashoffset 1s linear}}
 </style>
 </head>
@@ -66,18 +103,90 @@ body{margin:0;min-height:100vh;background:radial-gradient(800px 480px at 50% -8%
     <h1 class="brand gold">Altın Sayaç</h1>
     <button class="bell" id="bell" type="button">🔔 Bildirimleri aç</button>
   </div>
-  <p class="tag">KPSS tercih ve YKS tarihlerini senin yerine sayar.</p>
-  <section class="hero" id="hero"></section>
-  <h2 class="sec gold">Sıradaki tarihler</h2>
-  <div id="list"></div>
-  <details class="add">
-    <summary>Kendi sayacını ekle</summary>
-    <input id="cn" type="text" placeholder="Sayaç adı" maxlength="40">
-    <input id="cd" type="datetime-local">
-    <button class="go" id="ca" type="button">Sayacı ekle</button>
-  </details>
-  <p class="note">Tarihler ÖSYM takvimine göre girildi; saatler duyuruyla değişebilir, ÖSYM’den teyit et. Bildirimler sayfa açıkken gelir. Sayfa kapalıyken telefon takvimindeki hatırlatmalar devreye girer.</p>
+  <p class="tag">KPSS tercih ve YKS tarihlerini senin yerine sayar, çalışmanı takip eder.</p>
+
+  <nav class="tabs" role="tablist" aria-label="Bölümler">
+    <button class="tab active" id="tab-exam" role="tab" aria-selected="true" data-tab="exam" type="button">Sınav Sayacı</button>
+    <button class="tab" id="tab-study" role="tab" aria-selected="false" data-tab="study" type="button">Çalışma &amp; Kum Saati</button>
+    <button class="tab" id="tab-history" role="tab" aria-selected="false" data-tab="history" type="button">Geçmiş</button>
+  </nav>
+
+  <!-- SEKME 1: SINAV GERİ SAYIM -->
+  <div class="panel active" id="panel-exam">
+    <section class="hero" id="hero"></section>
+    <h2 class="sec gold">Sıradaki tarihler</h2>
+    <div id="list"></div>
+    <details class="add">
+      <summary>Kendi sayacını ekle</summary>
+      <input id="cn" type="text" placeholder="Sayaç adı" maxlength="40">
+      <input id="cd" type="datetime-local">
+      <button class="go" id="ca" type="button">Sayacı ekle</button>
+    </details>
+    <p class="note">Tarihler ÖSYM takvimine göre girildi; saatler duyuruyla değişebilir, ÖSYM’den teyit et. Bildirimler sayfa açıkken gelir. Sayfa kapalıyken telefon takvimindeki hatırlatmalar devreye girer.</p>
+  </div>
+
+  <!-- SEKME 2: KRONOMETRE, KUM SAATİ, BAŞARIMLAR & MOTİVASYON -->
+  <div class="panel" id="panel-study">
+    <div class="motive-card">
+      <p class="motive-quote gold" id="motiveQuote"></p>
+      <div class="motive-meta">
+        <span id="motiveTag">Günlük Odak Sözü</span>
+        <button class="x" id="nextQuote" type="button" style="padding:0;font-size:12px;color:var(--gold)">Yeni söz ↻</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2 class="box-title gold">Günlük Çalışma Kronometresi</h2>
+      <div class="sub-readout">Bugünkü toplam: <strong class="gold" id="todayTotal">00:00:00</strong></div>
+      <div class="clock-readout gold" id="swDisplay">00:00:00</div>
+      <div class="sub-readout" id="swStatus">Hazır — başlattığında süre akar, kaydettiğinde bugüne eklenir.</div>
+      <div class="row-btns">
+        <button class="btn-gold" id="swToggle" type="button">Başlat</button>
+        <button class="btn-sec" id="swSave" type="button">Bugüne Ekle</button>
+        <button class="btn-sec" id="swDiscard" type="button">Sıfırla</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2 class="box-title gold">Kum Saati (Odak Geri Sayımı)</h2>
+      <div class="presets" id="hgPresets">
+        <button class="preset" data-min="15" type="button">15 dk</button>
+        <button class="preset active" data-min="25" type="button">25 dk</button>
+        <button class="preset" data-min="45" type="button">45 dk</button>
+        <button class="preset" data-min="60" type="button">60 dk</button>
+      </div>
+      <div class="custom-dur">
+        <input id="hgCustomMin" type="number" min="1" max="360" placeholder="Özel dakika (örn. 50)">
+        <button class="btn-sec" id="hgSetCustom" type="button">Ayarla</button>
+      </div>
+      <div class="clock-readout gold" id="hgDisplay">25:00</div>
+      <div class="sub-readout" id="hgStatus">Saniye saniye geriye sayar.</div>
+      <div class="row-btns">
+        <button class="btn-gold" id="hgToggle" type="button">Kum Saatini Başlat</button>
+        <button class="btn-sec" id="hgReset" type="button">Sıfırla</button>
+      </div>
+    </div>
+
+    <h2 class="sec gold">Bugünkü Başarımlar</h2>
+    <div class="badges" id="badgesBox"></div>
+
+    <h2 class="sec gold">Bugünkü Eklenen Süreler</h2>
+    <div id="todaySessions"></div>
+    <p class="note">Yanlışlıkla başlatılan veya hatalı eklenen süreleri sağdaki <strong>×</strong> butonuyla silebilirsin. Gün değiştiğinde bugünkü toplam otomatik sıfırlanıp Geçmiş sekmesine kaydedilir.</p>
+  </div>
+
+  <!-- SEKME 3: GEÇMİŞ -->
+  <div class="panel" id="panel-history">
+    <div class="box">
+      <h2 class="box-title gold">Çalışma Geçmişi</h2>
+      <div class="sub-readout" id="histSummary">Tamamlanan günler burada listelenir.</div>
+      <div id="historyList"></div>
+      <button class="btn-sec" id="archiveNow" type="button" style="width:100%;margin-top:12px">Bugünü Şimdi Geçmişe Aktar ve Sıfırla</button>
+    </div>
+    <p class="note">Her gün 00:00’da (veya yeni güne geçildiğinde) o günün toplam çalışması otomatik olarak geçmişe işlenir.</p>
+  </div>
 </div>
+
 <script>
 (function(){
 var D=864e5,H=36e5,TZ="Europe/Istanbul";
@@ -89,23 +198,196 @@ var base=[
 {id:"tyt",t:"TYT oturumu",ic:"🎓",s:"2027-06-19T00:00:00+03:00"},
 {id:"ayt",t:"AYT ve YDT oturumu",ic:"📚",s:"2027-06-20T00:00:00+03:00"}
 ].map(function(o){o.s=Date.parse(o.s);if(o.e)o.e=Date.parse(o.e);return o});
+
+var quotes=[
+  {q:"Bugün attığın küçük adım, yarınki büyük netin temelidir.",t:"Disiplin"},
+  {q:"Zorlandığın soru seni geri götürmez; eksik olduğun yeri gösterir.",t:"Gelişim"},
+  {q:"Tek seferde saatlerce değil, her gün vazgeçmeden çalışmak kazandırır.",t:"Süreklilik"},
+  {q:"Odaklandığın her 25 dakika, hedefine biraz daha yaklaşmandır.",t:"Odak"},
+  {q:"Bahane üretmeye harcanan enerjiyi bir test sorusuna çevir.",t:"Kararlılık"},
+  {q:"Yorgunluk geçicidir; emekle gelen sonuç kalıcıdır.",t:"Sabır"},
+  {q:"Bugünü bitirdiğinde 'elimden geleni yaptım' diyebilmek en büyük ödüldür.",t:"Huzur"}
+];
+
+var milestones=[
+  {id:"m15",sec:15*60,ic:"⚡",t:"İlk Kıvılcım",d:"Günlük 15 dk çalışma"},
+  {id:"m60",sec:60*60,ic:"🔥",t:"Bir Saatlik Ateş",d:"Günlük 1 saat çalışma"},
+  {id:"m120",sec:120*60,ic:"🏅",t:"Çift Saat Ustası",d:"Günlük 2 saat çalışma"},
+  {id:"m240",sec:240*60,ic:"👑",t:"Altın Maraton",d:"Günlük 4 saat çalışma"}
+];
+
+function todayKey(ts){
+  return new Date(ts||Date.now()).toLocaleDateString("sv-SE",{timeZone:TZ});
+}
+
 var custom=[],sent={};
+var study={
+  day:todayKey(),
+  sessions:[], // {id, sec, source, timeStr}
+  swRunning:false,
+  swStartTs:null,
+  swAccSec:0,
+  hgTotalSec:25*60,
+  hgRemSec:25*60,
+  hgRunning:false,
+  hgEndTs:null,
+  quoteIdx:0,
+  unlockedToday:{}
+};
+var historyDays=[]; // {day, totalSec, sessionCount}
+
 try{custom=JSON.parse(localStorage.getItem("as_c")||"[]")}catch(e){}
 try{sent=JSON.parse(localStorage.getItem("as_s")||"{}")}catch(e){}
-function save(){try{localStorage.setItem("as_c",JSON.stringify(custom));localStorage.setItem("as_s",JSON.stringify(sent))}catch(e){}}
+try{
+  var savedStudy=JSON.parse(localStorage.getItem("as_study")||"null");
+  if(savedStudy)study=Object.assign(study,savedStudy);
+}catch(e){}
+try{
+  var savedHist=JSON.parse(localStorage.getItem("as_hist")||"[]");
+  if(Array.isArray(savedHist))historyDays=savedHist;
+}catch(e){}
+
+function save(){
+  try{
+    localStorage.setItem("as_c",JSON.stringify(custom));
+    localStorage.setItem("as_s",JSON.stringify(sent));
+    localStorage.setItem("as_study",JSON.stringify(study));
+    localStorage.setItem("as_hist",JSON.stringify(historyDays));
+  }catch(e){}
+}
+
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function all(){return base.concat(custom.map(function(c){return{id:c.id,t:c.t,ic:"⭐",s:c.s,custom:1}}))}
 function p2(n){return n<10?"0"+n:""+n}
+function fmtHMS(totalSec){
+  totalSec=Math.max(0,Math.floor(totalSec));
+  var h=Math.floor(totalSec/3600),m=Math.floor((totalSec%3600)/60),s=totalSec%60;
+  return p2(h)+":"+p2(m)+":"+p2(s);
+}
+function fmtMS(totalSec){
+  totalSec=Math.max(0,Math.floor(totalSec));
+  var m=Math.floor(totalSec/60),s=totalSec%60;
+  return p2(m)+":"+p2(s);
+}
 function parts(ms){ms=Math.max(0,ms);var d=Math.floor(ms/D),h=Math.floor(ms%D/H),m=Math.floor(ms%H/6e4),s=Math.floor(ms%6e4/1e3);return{d:d,hms:p2(h)+":"+p2(m)+":"+p2(s)}}
 function dstr(ts){return new Date(ts).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",timeZone:TZ})}
+function nowTimeStr(){return new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",timeZone:TZ})}
+
+function playChime(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    var ctx=new AC();
+    var o=ctx.createOscillator();
+    var g=ctx.createGain();
+    o.type="sine";
+    o.frequency.setValueAtTime(784,ctx.currentTime);
+    o.frequency.setValueAtTime(1046.5,ctx.currentTime+0.14);
+    g.gain.setValueAtTime(0.08,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.45);
+    o.connect(g);g.connect(ctx.destination);
+    o.start();o.stop(ctx.currentTime+0.46);
+  }catch(e){}
+}
+
+function toast(title,body,withSound){
+  var d=document.createElement("div");d.className="toast";
+  d.innerHTML="<b>"+esc(title)+"</b>"+esc(body);
+  document.getElementById("toasts").appendChild(d);
+  if(withSound)playChime();
+  setTimeout(function(){d.remove()},8000);
+}
+
+function notify(title,body,withSound){
+  toast(title,body,withSound);
+  try{
+    if("Notification" in window&&Notification.permission==="granted"){
+      if(navigator.serviceWorker&&navigator.serviceWorker.ready){
+        navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:"icon-192.png"})}).catch(function(){new Notification(title,{body:body})});
+      }else{
+        new Notification(title,{body:body});
+      }
+    }
+  }catch(e){}
+}
+
+function getTodaySec(){
+  return study.sessions.reduce(function(sum,item){return sum+item.sec},0);
+}
+
+function getCurrentSwSec(now){
+  if(!study.swRunning||!study.swStartTs)return study.swAccSec;
+  return study.swAccSec+Math.max(0,Math.floor((now-study.swStartTs)/1000));
+}
+
+function getCurrentHgSec(now){
+  if(!study.hgRunning||!study.hgEndTs)return study.hgRemSec;
+  return Math.max(0,Math.ceil((study.hgEndTs-now)/1000));
+}
+
+function archiveDay(dayLabel, silent){
+  var totalSec=getTodaySec();
+  if(totalSec>0){
+    historyDays.unshift({
+      day:dayLabel,
+      totalSec:totalSec,
+      sessionCount:study.sessions.length
+    });
+  }
+  study.day=todayKey();
+  study.sessions=[];
+  study.unlockedToday={};
+  study.quoteIdx=(study.quoteIdx+1)%quotes.length;
+  save();
+  if(!silent){
+    toast("Günlük Kayıt Arşivlendi",dayLabel+" çalışması ("+fmtHMS(totalSec)+") Geçmiş sekmesine eklendi.",true);
+  }
+}
+
+function checkDayRollover(now){
+  var curDay=todayKey(now);
+  if(study.day!==curDay){
+    archiveDay(study.day,true);
+  }
+}
+
+function addStudySession(sec, source){
+  sec=Math.floor(sec);
+  if(sec<1)return;
+  study.sessions.unshift({
+    id:"s"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+    sec:sec,
+    source:source||"Kronometre",
+    timeStr:nowTimeStr()
+  });
+  checkMilestones(true);
+  save();
+}
+
+function checkMilestones(allowToast){
+  var total=getTodaySec();
+  var changed=false;
+  milestones.forEach(function(m){
+    if(total>=m.sec&&!study.unlockedToday[m.id]){
+      study.unlockedToday[m.id]=1;
+      changed=true;
+      if(allowToast){
+        notify(m.ic+" Başarım Açıldı: "+m.t,m.d+" hedefine ulaştın! Harika gidiyorsun.",true);
+      }
+    }
+  });
+  if(changed)save();
+}
+
 function st(o,now){
   if(now<o.s)return{k:"wait",ms:o.s-now,lbl:o.e?"Başlamasına kalan süre":"Sınava kalan süre",tag:o.e?"Henüz başlamadı":"Yaklaşıyor",f:1-Math.min(o.s-now,30*D)/(30*D)};
   if(o.e&&now<=o.e)return{k:"live",ms:o.e-now,lbl:"Bitmesine kalan süre",tag:"● Şu an açık",f:(now-o.s)/(o.e-o.s)};
   return{k:"done",ms:0,lbl:"Tamamlandı",tag:"Sona erdi",f:1};
 }
 function range(o){return o.e?dstr(o.s)+" – "+dstr(o.e):dstr(o.s)}
-function render(){
-  var now=Date.now(),items=all().sort(function(a,b){return a.s-b.s});
+
+function renderExam(now){
+  var items=all().sort(function(a,b){return a.s-b.s});
   var act=items.filter(function(o){return st(o,now).k!=="done"});
   var hero=act[0]||items[items.length-1];
   var hs=st(hero,now),pp=parts(hs.ms),R=104,C=2*Math.PI*R;
@@ -125,44 +407,265 @@ function render(){
     (o.custom?'<button class="x" data-del="'+o.id+'" aria-label="Sayacı sil">×</button>':'')+'</div>';
   }).join(""):'<p class="note">Başka sayaç yok. Aşağıdan kendi sayacını ekleyebilirsin.</p>';
 }
-function toast(title,body){
-  var d=document.createElement("div");d.className="toast";d.innerHTML="<b>"+esc(title)+"</b><br>"+esc(body);
-  document.getElementById("toasts").appendChild(d);setTimeout(function(){d.remove()},8000);
+
+function renderStudy(now){
+  var q=quotes[study.quoteIdx%quotes.length];
+  document.getElementById("motiveQuote").textContent="“"+q.q+"”";
+  document.getElementById("motiveTag").textContent="Odak Sözü • "+q.t;
+
+  var todaySec=getTodaySec();
+  var swSec=getCurrentSwSec(now);
+  document.getElementById("todayTotal").textContent=fmtHMS(todaySec);
+  document.getElementById("swDisplay").textContent=fmtHMS(swSec);
+  document.getElementById("swToggle").textContent=study.swRunning?"Durdur":"Başlat";
+  document.getElementById("swStatus").textContent=study.swRunning
+    ?"Çalışma devam ediyor... Durdurup 'Bugüne Ekle' ile kaydedebilirsin."
+    :(swSec>0?"Beklemede ("+fmtHMS(swSec)+" birikti). 'Bugüne Ekle' ile toplamına ekleyebilirsin.":"Hazır — başlattığında süre akar, kaydettiğinde bugüne eklenir.");
+
+  var hgSec=getCurrentHgSec(now);
+  if(study.hgRunning&&hgSec<=0){
+    var finishedMin=Math.max(1,Math.round(study.hgTotalSec/60));
+    study.hgRunning=false;
+    study.hgEndTs=null;
+    study.hgRemSec=study.hgTotalSec;
+    addStudySession(finishedMin*60,"Kum Saati ("+finishedMin+" dk)");
+    notify("Kum Saati Tamamlandı!",finishedMin+" dakikalık odak süren doldu ve bugünkü çalışmana eklendi.",true);
+    hgSec=study.hgRemSec;
+  }
+  document.getElementById("hgDisplay").textContent=fmtMS(hgSec);
+  document.getElementById("hgToggle").textContent=study.hgRunning?"Duraklat":"Kum Saatini Başlat";
+  document.getElementById("hgStatus").textContent=study.hgRunning
+    ?"Odak geri sayımı saniye saniye işliyor..."
+    :"Süre: "+Math.round(study.hgTotalSec/60)+" dakika";
+
+  document.getElementById("badgesBox").innerHTML=milestones.map(function(m){
+    var ok=!!study.unlockedToday[m.id]||todaySec>=m.sec;
+    return '<div class="badge'+(ok?" unlocked":"")+'"><div class="badge-top"><span>'+m.ic+'</span><span>'+esc(m.t)+'</span></div><div class="badge-desc">'+esc(m.d)+(ok?" • Açıldı":"")+'</div></div>';
+  }).join("");
+
+  var sessEl=document.getElementById("todaySessions");
+  if(!study.sessions.length){
+    sessEl.innerHTML='<p class="note">Bugün henüz kaydedilmiş çalışma oturumu yok.</p>';
+  }else{
+    sessEl.innerHTML=study.sessions.map(function(item){
+      return '<div class="session-item"><div><div class="session-dur gold">+'+fmtHMS(item.sec)+'</div><div class="session-time">'+esc(item.source)+' • '+esc(item.timeStr)+'</div></div>'+
+        '<button class="x" data-del-session="'+item.id+'" title="Bu süreyi sil" aria-label="Bu süreyi sil">×</button></div>';
+    }).join("");
+  }
 }
-function notify(title,body){
-  toast(title,body);
-  try{if("Notification" in window&&Notification.permission==="granted"){if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:"icon-192.png"})}).catch(function(){new Notification(title,{body:body})})}else{new Notification(title,{body:body})}}}catch(e){}
+
+function renderHistory(){
+  var histEl=document.getElementById("historyList");
+  var sumEl=document.getElementById("histSummary");
+  if(!historyDays.length){
+    sumEl.textContent="Henüz geçmişe aktarılmış gün kaydı yok.";
+    histEl.innerHTML='<p class="note">Gün sonunda (veya yeni güne geçildiğinde) günlük toplam burada görünür.</p>';
+    return;
+  }
+  var totalAll=historyDays.reduce(function(s,d){return s+d.totalSec},0);
+  sumEl.textContent="Toplam "+historyDays.length+" kayıtlı gün • Genel toplam: "+fmtHMS(totalAll);
+  histEl.innerHTML=historyDays.map(function(item){
+    return '<div class="card" style="margin-bottom:8px"><div class="ic">📅</div><div class="m"><div class="t">'+esc(item.day)+'</div><div class="d">'+item.sessionCount+' oturum</div></div><div class="r"><div class="n gold" style="font-size:24px">'+fmtHMS(item.totalSec)+'</div></div></div>';
+  }).join("");
 }
-function check(){
-  var now=Date.now(),ch=false;
+
+function checkExamAlerts(now){
+  var ch=false;
   all().forEach(function(o){
     var m=[];
     [[7*D,"7 gün"],[3*D,"3 gün"],[D,"1 gün"],[H,"1 saat"]].forEach(function(x){m.push([o.s-x[0],(o.e?"Başlamasına ":"Sınava ")+x[1]+" kaldı.",x[1]])});
     m.push([o.s,o.e?"Başladı! "+o.g:"Bugün sınav günü, başarılar!","0"]);
     if(o.e){m.push([o.e-D,"Bitmesine 1 gün kaldı. "+o.v,"e1"]);m.push([o.e-3*H,"Bitmesine 3 saat kaldı. "+o.v,"e3"])}
-    m.forEach(function(x){var k=o.id+"|"+x[2];if(now>=x[0]&&now-x[0]<6*H&&!sent[k]){sent[k]=1;ch=true;notify(o.t,x[1])}});
+    m.forEach(function(x){var k=o.id+"|"+x[2];if(now>=x[0]&&now-x[0]<6*H&&!sent[k]){sent[k]=1;ch=true;notify(o.t,x[1],true)}});
   });
   if(ch)save();
 }
-function tick(){render();check()}
+
+function tick(){
+  var now=Date.now();
+  checkDayRollover(now);
+  renderExam(now);
+  renderStudy(now);
+  renderHistory();
+  checkExamAlerts(now);
+}
+
+// Sekme geçişi
+document.querySelectorAll(".tab").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var target=btn.getAttribute("data-tab");
+    document.querySelectorAll(".tab").forEach(function(b){
+      var act=b===btn;
+      b.classList.toggle("active",act);
+      b.setAttribute("aria-selected",act?"true":"false");
+    });
+    document.querySelectorAll(".panel").forEach(function(p){
+      p.classList.toggle("active",p.id==="panel-"+target);
+    });
+  });
+});
+
+// Bildirim butonu
 document.getElementById("bell").addEventListener("click",function(){
   try{
+    if(!("Notification" in window)){
+      toast("Bildirim Stili Aktif","Uygulama temalı bildirim kutuları devrede.",true);
+      return;
+    }
     Notification.requestPermission().then(function(p){
-      toast(p==="granted"?"Bildirimler açık":"Bildirim izni verilmedi",p==="granted"?"Sayfa açıkken hatırlatma alacaksın.":"Uyarılar sayfanın üstünde görünmeye devam eder.");
+      toast(
+        p==="granted"?"Bildirimler Açık":"Uygulama Bildirimi Aktif",
+        p==="granted"?"Sayfa açıkken sistem ve tema bildirimleri birlikte çalışacak.":"Tarayıcı izni kapalı olsa da temaya uygun bildirim kutuları görünür.",
+        true
+      );
     });
-  }catch(e){toast("Bildirim desteklenmiyor","Uyarılar sayfanın üstünde görünür. Telefon takvimi hatırlatmaları ayrıca çalışır.")}
+  }catch(e){
+    toast("Bildirim Stili Aktif","Uygulama temalı bildirimler sayfa üstünde görünür.",true);
+  }
 });
+
+// Özel sınav sayacı ekleme / silme
 document.getElementById("ca").addEventListener("click",function(){
   var n=document.getElementById("cn").value.trim(),v=document.getElementById("cd").value,t=Date.parse(v);
-  if(!n||!v||isNaN(t)){toast("Eksik bilgi","Sayaç adı ve tarih gir.");return}
+  if(!n||!v||isNaN(t)){toast("Eksik Bilgi","Sayaç adı ve tarih gir.");return}
   custom.push({id:"c"+Date.now(),t:n,s:t});save();
   document.getElementById("cn").value="";document.getElementById("cd").value="";
-  toast("Sayaç eklendi",n);tick();
+  toast("Sayaç Eklendi",n,true);tick();
 });
 document.getElementById("list").addEventListener("click",function(e){
   var id=e.target.getAttribute&&e.target.getAttribute("data-del");
   if(id){custom=custom.filter(function(c){return c.id!==id});save();tick()}
 });
+
+// Motivasyon sözü değiştirme
+document.getElementById("nextQuote").addEventListener("click",function(){
+  study.quoteIdx=(study.quoteIdx+1)%quotes.length;
+  save();renderStudy(Date.now());
+});
+
+// Kronometre kontrolleri
+document.getElementById("swToggle").addEventListener("click",function(){
+  var now=Date.now();
+  if(!study.swRunning){
+    study.swRunning=true;
+    study.swStartTs=now;
+    toast("Kronometre Başladı","Çalışma süren sayılıyor.",true);
+  }else{
+    study.swAccSec=getCurrentSwSec(now);
+    study.swRunning=false;
+    study.swStartTs=null;
+    toast("Kronometre Durduruldu","Biriken süre: "+fmtHMS(study.swAccSec)+". İstersen 'Bugüne Ekle' ile kaydedebilirsin.");
+  }
+  save();renderStudy(now);
+});
+
+document.getElementById("swSave").addEventListener("click",function(){
+  var now=Date.now();
+  var sec=getCurrentSwSec(now);
+  if(sec<1){
+    toast("Süre Yok","Önce kronometreyi başlatıp biraz süre biriktir.");
+    return;
+  }
+  study.swRunning=false;
+  study.swStartTs=null;
+  study.swAccSec=0;
+  addStudySession(sec,"Kronometre");
+  toast("Bugünkü Çalışmaya Eklendi","+"+fmtHMS(sec)+" bugünkü toplamına eklendi.",true);
+  tick();
+});
+
+document.getElementById("swDiscard").addEventListener("click",function(){
+  study.swRunning=false;
+  study.swStartTs=null;
+  study.swAccSec=0;
+  save();
+  renderStudy(Date.now());
+  toast("Kronometre Sıfırlandı","Kaydedilmemiş mevcut süre temizlendi.");
+});
+
+// Eklenen süreyi silme (yanlışlıkla eklenenlere karşı)
+document.getElementById("todaySessions").addEventListener("click",function(e){
+  var id=e.target.getAttribute&&e.target.getAttribute("data-del-session");
+  if(!id)return;
+  var removed=study.sessions.find(function(x){return x.id===id});
+  study.sessions=study.sessions.filter(function(x){return x.id!==id});
+  // Başarımları güncel gün toplamına göre yeniden senkronize et
+  var newTotal=getTodaySec();
+  var nextUnlocks={};
+  milestones.forEach(function(m){if(newTotal>=m.sec)nextUnlocks[m.id]=1});
+  study.unlockedToday=nextUnlocks;
+  save();
+  if(removed){
+    toast("Oturum Silindi","+"+fmtHMS(removed.sec)+" günlük toplamdan çıkarıldı.");
+  }
+  tick();
+});
+
+// Kum saati kontrolleri
+function setHgMinutes(min){
+  min=Math.max(1,Math.min(360,Math.floor(min)));
+  study.hgRunning=false;
+  study.hgEndTs=null;
+  study.hgTotalSec=min*60;
+  study.hgRemSec=min*60;
+  document.querySelectorAll("#hgPresets .preset").forEach(function(b){
+    b.classList.toggle("active",Number(b.getAttribute("data-min"))===min);
+  });
+  save();
+  renderStudy(Date.now());
+}
+
+document.querySelectorAll("#hgPresets .preset").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    setHgMinutes(Number(btn.getAttribute("data-min")));
+  });
+});
+
+document.getElementById("hgSetCustom").addEventListener("click",function(){
+  var val=Number(document.getElementById("hgCustomMin").value);
+  if(!val||val<1||val>360){
+    toast("Geçerli Dakika Gir","1 ile 360 dakika arasında bir değer gir.");
+    return;
+  }
+  setHgMinutes(val);
+  toast("Kum Saati Ayarlandı",val+" dakikalık geri sayım hazır.");
+});
+
+document.getElementById("hgToggle").addEventListener("click",function(){
+  var now=Date.now();
+  if(!study.hgRunning){
+    if(study.hgRemSec<=0)study.hgRemSec=study.hgTotalSec;
+    study.hgRunning=true;
+    study.hgEndTs=now+study.hgRemSec*1000;
+    toast("Kum Saati Başladı",fmtMS(study.hgRemSec)+" geri sayım başladı.",true);
+  }else{
+    study.hgRemSec=getCurrentHgSec(now);
+    study.hgRunning=false;
+    study.hgEndTs=null;
+    toast("Kum Saati Duraklatıldı","Kalan süre: "+fmtMS(study.hgRemSec));
+  }
+  save();renderStudy(now);
+});
+
+document.getElementById("hgReset").addEventListener("click",function(){
+  study.hgRunning=false;
+  study.hgEndTs=null;
+  study.hgRemSec=study.hgTotalSec;
+  save();
+  renderStudy(Date.now());
+  toast("Kum Saati Sıfırlandı","Süre başlangıç değerine döndü.");
+});
+
+// Manuel günü geçmişe aktarma butonu
+document.getElementById("archiveNow").addEventListener("click",function(){
+  if(getTodaySec()<1){
+    toast("Aktarılacak Süre Yok","Bugün henüz kaydedilmiş çalışma süresi bulunmuyor.");
+    return;
+  }
+  archiveDay(study.day,false);
+  tick();
+});
+
 try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}
 tick();setInterval(tick,1000);
 })();
